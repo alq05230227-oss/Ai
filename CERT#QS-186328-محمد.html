@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الدِّيرَة</title>
+<meta name="claude:search" content="لعبة الديرة: مسابقة عربية بطابع بدوي سعودي بين فريقين، بخلفية ليل صحراوي وبوصلة ومسافر بعمامة وفروة يسحب ناقته. فريق يختار دولة سرية والآخر يخمّن الدول ويرى المسافة الحقيقية بالكيلومترات حتى يصل إليها بأقل محاولات. نقاط ومؤقت وخريطة وسجل مباريات. تشبه ألعاب تخمين الدول الجغرافية مثل Worldle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1026;--d1:#382719;--d2:#2a1e12;--cd:rgba(255,255,255,.07);--tx:#E8D9BD;--mu:#b5a387;--gd:#D6AD64;--br:rgba(214,173,100,.25);--pr:#D6AD64;--pt:#171411;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#050816;color:var(--tx);font-family:Cairo,Tahoma,sans-serif;display:flex;justify-content:flex-start;align-items:flex-start}
+#bg{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#bg svg{width:100%;height:100%;display:block}
+#app{position:relative;z-index:1;box-sizing:border-box;width:440px;max-width:calc(100% - 32px);margin:16px;height:calc(100% - 32px);padding:16px;border-radius:20px;background:rgba(8,11,28,.76);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(214,173,100,.28);box-shadow:0 10px 40px rgba(0,0,0,.5);overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){#bg{height:36vh}#app{width:100%;max-width:none;margin:35vh 0 0;height:calc(100% - 35vh);border-radius:22px 22px 0 0;border-bottom:0}}
+option{background:#14182e;color:#E8D9BD}
+.hd{font-family:'Aref Ruqaa',serif;font-size:30px;color:var(--gd);text-align:center;line-height:1.2;flex:none}.rc{font-family:Cairo,sans-serif;font-size:13px;letter-spacing:2px;border:1px solid var(--br);border-radius:8px;padding:2px 8px;vertical-align:middle;color:var(--mu)}
+#app>*{animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.st{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.orn{height:12px;flex:none;background:repeating-conic-gradient(from 45deg,var(--gd) 0 25%,transparent 0 50%) 0 0/12px 12px;opacity:.85}
+.hero{text-align:center;padding:24px 0 6px}
+h1{font-family:'Aref Ruqaa',serif;font-size:72px;line-height:1.25;margin:8px 0;color:var(--gd);text-shadow:0 3px 0 rgba(0,0,0,.4),0 0 24px rgba(214,173,100,.35)}
+.nd{transform-origin:80px 24px;animation:ns 7s ease-in-out infinite}@keyframes ns{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}}
+.cv{animation:go 80s steps(240) infinite}@keyframes go{from{transform:translateX(-60px)}to{transform:translateX(190px)}}
+.la{animation:lf .5s steps(1) infinite}.lb{animation:lg .5s steps(1) infinite}@keyframes lf{0%{opacity:1}50%{opacity:0}}@keyframes lg{0%{opacity:0}50%{opacity:1}}
+.f1{animation:lf .4s steps(1) infinite}.f2{animation:lg .4s steps(1) infinite}
+.sk{animation:rise 2.4s linear infinite}@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-26px) translateX(3px);opacity:0}}
+.gw{animation:gf 1.2s ease-in-out infinite alternate}@keyframes gf{from{opacity:.75}to{opacity:1}}
+.tgt{font-family:Cairo,sans-serif;font-size:3.6px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#050816;stroke-width:1px}
+h2{font-family:'Aref Ruqaa',serif;font-size:32px;margin:0;color:var(--gd)}
+.tag{font-size:17px;color:var(--mu);margin:0}
+.menu{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+button{font:inherit;font-weight:600;font-size:16px;padding:13px 16px;border-radius:12px;border:1.5px solid var(--gd);background:var(--cd);color:var(--tx);cursor:pointer;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.pri{background:linear-gradient(#f0cf6e,#d6ad46);color:#1a1405;border-color:#f0cf6e;box-shadow:0 3px 0 #8a6420}
+input,select{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1.5px solid var(--br);background:var(--cd);color:var(--tx)}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mu)}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.mid p{margin:0;line-height:1.9;font-size:17px}
+.big{font-size:56px}
+.sb{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.t{background:var(--cd);border:1.5px solid var(--br);border-radius:12px;padding:6px 10px;text-align:center;display:flex;flex-direction:column}
+.t.on{border-color:var(--gd);box-shadow:inset 0 0 0 1.5px var(--gd)}
+.t small{color:var(--mu);font-size:12px}.t b{font-size:24px}
+.tm{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.tm.lo{color:#cf4b3c}
+.hint{text-align:center;min-height:24px}.up{color:#3f9d5a}.dn{color:#cf4b3c}
+.map{width:100%;display:block;background:#0b1030;border:1px solid var(--br);border-radius:12px}
+.map path{stroke:var(--br);stroke-width:.4;fill:none}.map .land{fill:var(--d1);fill-opacity:.55;stroke:var(--gd);stroke-width:.3}.map .ln{stroke:var(--gd);stroke-dasharray:2 2;stroke-width:.7}
+.rs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.rs button{width:auto;padding:6px 12px;font-size:15px}
+.msg{color:#e8705f;font-size:14px;min-height:18px}
+.row{display:flex;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--br)}.row span:nth-child(2){flex:1}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.card{background:var(--cd);border:1px solid var(--br);border-radius:14px;padding:14px;line-height:1.9}
+.card ul,.card ol{margin:0;padding-inline-start:20px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 4px;text-align:center;border-bottom:1px solid var(--br)}
+.code{font-size:34px;font-weight:700;letter-spacing:4px;color:var(--gd);text-align:center;margin:4px 0}.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tg .card{display:flex;flex-direction:column;gap:6px}button:disabled{opacity:.5;cursor:default}
+.mu{color:var(--mu)}
+#fx{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}#fx i{position:absolute;top:-30px;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div><div id="app"></div><div id="fx"></div>
+<script>
+const RAW=`AF|أفغانستان|34.5|69.2
+AL|ألبانيا|41.3|19.8
+DZ|الجزائر|36.8|3.1
+AD|أندورا|42.5|1.5
+AO|أنغولا|-8.8|13.2
+AG|أنتيغوا وباربودا|17.1|-61.8
+AR|الأرجنتين|-34.6|-58.4
+AM|أرمينيا|40.2|44.5
+AU|أستراليا|-35.3|149.1
+AT|النمسا|48.2|16.4
+AZ|أذربيجان|40.4|49.9
+BS|الباهاما|25.1|-77.3
+BH|البحرين|26.2|50.6
+BD|بنغلاديش|23.8|90.4
+BB|بربادوس|13.1|-59.6
+BY|بيلاروس|53.9|27.6
+BE|بلجيكا|50.8|4.4
+BZ|بليز|17.3|-88.8
+BJ|بنين|6.5|2.6
+BT|بوتان|27.5|89.6
+BO|بوليفيا|-16.5|-68.1
+BA|البوسنة والهرسك|43.9|18.4
+BW|بوتسوانا|-24.7|25.9
+BR|البرازيل|-15.8|-47.9
+BN|بروناي|4.9|114.9
+BG|بلغاريا|42.7|23.3
+BF|بوركينا فاسو|12.4|-1.5
+BI|بوروندي|-3.4|29.9
+CV|الرأس الأخضر|14.9|-23.5
+KH|كمبوديا|11.6|104.9
+CM|الكاميرون|3.9|11.5
+CA|كندا|45.4|-75.7
+CF|أفريقيا الوسطى|4.4|18.6
+TD|تشاد|12.1|15
+CL|تشيلي|-33.4|-70.7
+CN|الصين|39.9|116.4
+CO|كولومبيا|4.7|-74.1
+KM|جزر القمر|-11.7|43.3
+CG|الكونغو|-4.27|15.28
+CD|الكونغو الديمقراطية|-4.32|15.31
+CR|كوستاريكا|9.9|-84.1
+CI|ساحل العاج|6.8|-5.3
+HR|كرواتيا|45.8|16
+CU|كوبا|23.1|-82.4
+CY|قبرص|35.2|33.4
+CZ|التشيك|50.1|14.4
+DK|الدنمارك|55.7|12.6
+DJ|جيبوتي|11.6|43.1
+DM|دومينيكا|15.3|-61.4
+DO|الدومينيكان|18.5|-69.9
+EC|الإكوادور|-0.2|-78.5
+EG|مصر|30|31.2
+SV|السلفادور|13.7|-89.2
+GQ|غينيا الاستوائية|3.8|8.8
+ER|إريتريا|15.3|38.9
+EE|إستونيا|59.4|24.8
+SZ|إسواتيني|-26.3|31.1
+ET|إثيوبيا|9|38.7
+FJ|فيجي|-18.1|178.4
+FI|فنلندا|60.2|24.9
+FR|فرنسا|48.9|2.4
+GA|الغابون|0.4|9.5
+GM|غامبيا|13.5|-16.6
+GE|جورجيا|41.7|44.8
+DE|ألمانيا|52.5|13.4
+GH|غانا|5.6|-0.2
+GR|اليونان|38|23.7
+GD|غرينادا|12.1|-61.7
+GT|غواتيمالا|14.6|-90.5
+GN|غينيا|9.5|-13.7
+GW|غينيا بيساو|11.9|-15.6
+GY|غيانا|6.8|-58.2
+HT|هايتي|18.5|-72.3
+HN|هندوراس|14.1|-87.2
+HU|المجر|47.5|19
+IS|آيسلندا|64.1|-21.9
+IN|الهند|28.6|77.2
+ID|إندونيسيا|-6.2|106.8
+IR|إيران|35.7|51.4
+IQ|العراق|33.3|44.4
+IE|أيرلندا|53.3|-6.3
+IT|إيطاليا|41.9|12.5
+JM|جامايكا|18|-76.8
+JP|اليابان|35.7|139.7
+JO|الأردن|31.9|35.9
+KZ|كازاخستان|51.2|71.4
+KE|كينيا|-1.3|36.8
+KI|كيريباتي|1.4|173
+KW|الكويت|29.4|48
+KG|قيرغيزستان|42.9|74.6
+LA|لاوس|18|102.6
+LV|لاتفيا|56.9|24.1
+LB|لبنان|33.9|35.5
+LS|ليسوتو|-29.3|27.5
+LR|ليبيريا|6.3|-10.8
+LY|ليبيا|32.9|13.2
+LI|ليختنشتاين|47.1|9.5
+LT|ليتوانيا|54.7|25.3
+LU|لوكسمبورغ|49.6|6.1
+MG|مدغشقر|-18.9|47.5
+MW|مالاوي|-14|33.8
+MY|ماليزيا|3.1|101.7
+MV|المالديف|4.2|73.5
+ML|مالي|12.6|-8
+MT|مالطا|35.9|14.5
+MH|جزر مارشال|7.1|171.4
+MR|موريتانيا|18.1|-16
+MU|موريشيوس|-20.2|57.5
+MX|المكسيك|19.4|-99.1
+FM|ميكرونيزيا|6.9|158.2
+MD|مولدوفا|47|28.9
+MC|موناكو|43.7|7.4
+MN|منغوليا|47.9|106.9
+ME|الجبل الأسود|42.4|19.3
+MA|المغرب|34|-6.8
+MZ|موزمبيق|-26|32.6
+MM|ميانمار|19.8|96.1
+NA|ناميبيا|-22.6|17.1
+NR|ناورو|-0.5|166.9
+NP|نيبال|27.7|85.3
+NL|هولندا|52.4|4.9
+NZ|نيوزيلندا|-41.3|174.8
+NI|نيكاراغوا|12.1|-86.3
+NE|النيجر|13.5|2.1
+NG|نيجيريا|9.1|7.5
+KP|كوريا الشمالية|39|125.8
+MK|مقدونيا الشمالية|42|21.4
+NO|النرويج|59.9|10.8
+OM|عُمان|23.6|58.4
+PK|باكستان|33.7|73.1
+PW|بالاو|7.5|134.6
+PS|فلسطين|31.8|35.2
+PA|بنما|9|-79.5
+PG|بابوا غينيا الجديدة|-9.4|147.2
+PY|باراغواي|-25.3|-57.6
+PE|بيرو|-12|-77
+PH|الفلبين|14.6|121
+PL|بولندا|52.2|21
+PT|البرتغال|38.7|-9.1
+QA|قطر|25.3|51.5
+RO|رومانيا|44.4|26.1
+RU|روسيا|55.8|37.6
+RW|رواندا|-1.9|30.1
+KN|سانت كيتس ونيفيس|17.3|-62.7
+LC|سانت لوسيا|14|-61
+VC|سانت فنسنت والغرينادين|13.2|-61.2
+WS|ساموا|-13.8|-171.8
+SM|سان مارينو|43.9|12.4
+ST|ساو تومي وبرينسيب|0.3|6.7
+SA|السعودية|24.7|46.7
+SN|السنغال|14.7|-17.5
+RS|صربيا|44.8|20.5
+SC|سيشل|-4.6|55.5
+SL|سيراليون|8.5|-13.2
+SG|سنغافورة|1.3|103.8
+SK|سلوفاكيا|48.1|17.1
+SI|سلوفينيا|46.1|14.5
+SB|جزر سليمان|-9.4|160
+SO|الصومال|2|45.3
+ZA|جنوب أفريقيا|-25.7|28.2
+KR|كوريا الجنوبية|37.6|127
+SS|جنوب السودان|4.9|31.6
+ES|إسبانيا|40.4|-3.7
+LK|سريلانكا|6.9|79.9
+SD|السودان|15.6|32.5
+SR|سورينام|5.9|-55.2
+SE|السويد|59.3|18.1
+CH|سويسرا|46.9|7.4
+SY|سوريا|33.5|36.3
+TJ|طاجيكستان|38.6|68.8
+TZ|تنزانيا|-6.2|35.7
+TH|تايلاند|13.8|100.5
+TL|تيمور الشرقية|-8.6|125.6
+TG|توغو|6.1|1.2
+TO|تونغا|-21.1|-175.2
+TT|ترينيداد وتوباغو|10.7|-61.5
+TN|تونس|36.8|10.2
+TR|تركيا|39.9|32.9
+TM|تركمانستان|37.9|58.4
+TV|توفالو|-8.5|179.2
+UG|أوغندا|0.3|32.6
+UA|أوكرانيا|50.5|30.5
+AE|الإمارات|24.5|54.4
+GB|بريطانيا|51.5|-0.1
+US|الولايات المتحدة|38.9|-77
+UY|الأوروغواي|-34.9|-56.2
+UZ|أوزبكستان|41.3|69.2
+VU|فانواتو|-17.7|168.3
+VE|فنزويلا|10.5|-66.9
+VN|فيتنام|21|105.8
+YE|اليمن|15.4|44.2
+ZM|زامبيا|-15.4|28.3
+ZW|زيمبابوي|-17.8|31`;
+const nm=s=>s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ئ/g,"ي").trim();
+const D=RAW.split("\n").map(l=>{const[k,a,la,lo]=l.split("|");return{k,a,n:nm(a),la:+la,lo:+lo}}).sort((x,y)=>x.a.localeCompare(y.a,"ar"));
+const flag=k=>String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)));
+const km=(x,y)=>{const r=Math.PI/180,h=Math.sin((y.la-x.la)*r/2)**2+Math.cos(x.la*r)*Math.cos(y.la*r)*Math.sin((y.lo-x.lo)*r/2)**2;return Math.round(12742*Math.asin(Math.sqrt(h)))};
+const col=d=>d<500?"#3f9d5a":d<1500?"#e0b92f":d<3000?"#e07b2f":"#cf4b3c";
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const $=s=>document.querySelector(s),show=h=>{const a=$("#app");a.innerHTML=(h.includes("class=hero")?"":`<div class=hd>الدِّيرَة${R&&CODE?` <span class=rc>${CODE.toUpperCase()}</span>`:""}</div>`)+h;a.scrollTop=0};
+let S={sound:true,hist:[]},G,T,cf=0,ac;
+try{Object.assign(S,JSON.parse(localStorage.getItem("deerah")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("deerah",JSON.stringify(S))}catch(e){}};
+const tone=(f,t,d,ty="sine",v=.12)=>{if(!S.sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}};
+const seq=(a,s,d,ty)=>a.forEach((f,i)=>tone(f,i*s,d,ty));
+const snd={enter:()=>seq([196,294,392],.14,.6,"triangle"),guess:()=>tone(520,0,.12,"square",.06),found:()=>seq([523,659,784,1047],.1,.35),win:()=>seq([392,523,659,784,1047,1319],.13,.55,"triangle"),swap:()=>seq([330,392],.1,.2,"triangle")};
+function burst(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const f=$("#fx");f.innerHTML="";for(let i=0;i<26;i++){const s=document.createElement("i");s.textContent=["✨","🪙","⭐"][i%3];s.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*.6}s;font-size:${14+Math.random()*14}px`;f.appendChild(s)}setTimeout(()=>f.innerHTML="",3000)}
+
+function home(){clearInterval(T);tg();show(`<div class=orn></div><div class=hero><h1>الدِّيرَة</h1><p class=tag>اعرف الديرة.. قبل لا يسبقك غيرك</p></div><div class=menu><button class=pri onclick=setup()>ابدأ اللعب (جوال واحد)</button><button onclick=ocreate()>إنشاء غرفة أونلاين</button><button onclick=ojoin()>الانضمام إلى غرفة</button><button onclick=how()>طريقة اللعب</button><button onclick=hist()>الترتيب والسجل</button><button onclick=sets()>الإعدادات</button></div><div class=orn></div>`)}
+function how(){show(`<h2>طريقة اللعب</h2><div class=card><ol><li>فريق يختار دولة سرية دون أن يراها الفريق الآخر.</li><li>الفريق الآخر يخمّن دولًا، وبعد كل تخمين تظهر المسافة الحقيقية بين العاصمتين بالكيلومتر.</li><li>اقترب خطوة بخطوة حتى تصيب الدولة قبل انتهاء الوقت.</li><li>الأدوار تتبدّل كل جولة.</li></ol></div><div class=card><b>النقاط:</b> 10 من أول محاولة، ثم تنقص نقطة مع كل محاولة حتى الصفر.<br><b>الألوان:</b><br><span style=color:#3f9d5a>●</span> أقل من 500 كم<br><span style=color:#e0b92f>●</span> من 500 إلى 1500<br><span style=color:#e07b2f>●</span> من 1500 إلى 3000<br><span style=color:#cf4b3c>●</span> أكثر من 3000</div><button onclick=home()>رجوع</button>`)}
+function sets(){cf=0;show(`<h2>الإعدادات</h2><button onclick="S.sound=!S.sound;save();sets();snd.swap()">الصوت: ${S.sound?"مفعّل 🔊":"مغلق 🔇"}</button><div class=card>اللغة: العربية (من اليمين إلى اليسار)</div><button onclick=clr(this)>مسح السجل</button><button onclick=home()>رجوع</button>`)}
+function clr(b){if(!cf){cf=1;b.textContent="اضغط مرة أخرى للتأكيد";return}S.hist=[];save();sets()}
+function hist(){const R={};S.hist.forEach(h=>h.t.forEach((n,i)=>{const r=R[n]=R[n]||{p:0,w:0,m:0};r.p+=h.s[i];r.m++;if(h.s[i]>h.s[1-i])r.w++}));const rk=Object.entries(R).sort((x,y)=>y[1].w-x[1].w||y[1].p-x[1].p).slice(0,10);
+show(`<h2>الترتيب والسجل</h2>${S.hist.length?`<div class=card><table><tr><th>الفريق<th>مباريات<th>فوز<th>نقاط</tr>${rk.map(([n,r])=>`<tr><td>${esc(n)}<td>${r.m}<td>${r.w}<td>${r.p}</tr>`).join("")}</table></div><div class=card>${S.hist.slice(0,10).map(h=>`<div>${new Date(h.d).toLocaleDateString("ar-EG-u-nu-latn")}: ${esc(h.t[0])} ${h.s[0]} - ${h.s[1]} ${esc(h.t[1])}</div>`).join("")}</div>`:`<div class=card>لا توجد مباريات بعد. ابدأ أول مجلس!</div>`}<button onclick=home()>رجوع</button>`)}
+
+function setup(){show(`<h2>تجهيز المجلس</h2><label>اسم الفريق الأول<input id=ta value="فريق الصقور" maxlength=16></label><label>اسم الفريق الثاني<input id=tb value="فريق الفهود" maxlength=16></label><label>عدد الجولات<select id=nr><option>2<option selected>4<option>6</select></label><label>وقت الجولة<select id=ts><option value=120>دقيقتان<option value=180 selected>3 دقائق<option value=300>5 دقائق</select></label><button class=pri onclick=begin()>ادخل المجلس</button><button onclick=home()>رجوع</button>`)}
+function begin(){G={nm:[$("#ta").value.trim()||"الفريق الأول",$("#tb").value.trim()||"الفريق الثاني"],sc:[0,0],n:+$("#nr").value,r:0,ts:+$("#ts").value};handoff()}
+function handoff(){const p=G.p=G.r%2;tg(G.nm,-1);show(`<div class=mid><div class=big>🏜️</div><p>الجولة ${G.r+1} من ${G.n}</p><h2>دور ${esc(G.nm[p])}</h2><p>خذوا الجوال بعيدًا عن ${esc(G.nm[1-p])}، واختاروا الدولة السرية.</p></div><button class=pri onclick=pick()>نحن جاهزون</button>`);snd.swap()}
+function pick(){show(`<h2>اختر الدولة السرية</h2><div id=ch></div>`);chooser(new Set(),"اعتمد الدولة",k=>{G.secret=D.find(c=>c.k==k);show(`<div class=mid><div class=big>🔒</div><h2>تم حفظ السر</h2><p>سلّموا الجوال إلى ${esc(G.nm[1-G.p])}.</p></div><button class=pri onclick=play()>ابدأ التخمين</button>`)})}
+
+function chooser(ex,label,cb){const c=$("#ch");c.innerHTML=`<input id=q placeholder="ابحث عن دولة…" autocomplete=off aria-label="اسم الدولة"><div id=rs class=rs></div><div id=msg class=msg></div><button class=pri id=go>${label}</button>`;
+let sel=null;const q=$("#q");
+q.oninput=()=>{const t=nm(q.value);sel=null;$("#msg").textContent="";$("#rs").innerHTML=t?D.filter(x=>!ex.has(x.k)&&x.n.includes(t)).slice(0,6).map(x=>`<button data-k=${x.k}>${flag(x.k)} ${x.a}</button>`).join(""):""};
+$("#rs").onclick=e=>{const b=e.target.closest("button");if(b){sel=D.find(x=>x.k==b.dataset.k);q.value=sel.a;$("#rs").innerHTML=""}};
+const go=()=>{const t=nm(q.value),m=sel||D.find(x=>x.n==t)||(t&&D.filter(x=>!ex.has(x.k)&&x.n.includes(t))[0]);$("#msg").textContent=!m?"اختر دولة من القائمة":ex.has(m.k)?"هذه الدولة خُمّنت من قبل":"";if(m&&!ex.has(m.k))cb(m.k)};
+$("#go").onclick=go;q.onkeydown=e=>{if(e.key=="Enter")go()}}
+
+const pt=c=>[c.lo+180,90-c.la];
+const LAND=["M12 24L40 20L80 20L100 17L118 32L125 42L110 48L104 55L99 65L90 61L83 64L93 69L97 81L102 82L94 78L85 74L74 67L65 60L56 50L55 41L40 30L15 30Z","M128 28L140 12L160 14L150 30L136 34Z","M102 82L108 78L120 80L130 90L145 96L140 112L122 128L115 145L108 140L108 120L104 104L99 95L100 88Z","M171 53L171 47L178 42L184 38L189 33L185 28L195 20L220 22L250 17L290 14L320 18L350 20L360 25L340 32L320 42L310 54L302 60L300 68L288 78L284 88L278 80L272 69L260 82L253 70L246 65L237 64L239 68L232 74L223 77L215 62L215 55L207 53L206 49L199 49L195 46L189 46L183 47L175 54Z","M163 69L170 55L190 53L212 59L223 78L231 78L220 95L220 105L212 118L200 125L192 108L189 91L189 86L172 86L163 76Z","M294 112L310 102L322 101L333 117L327 128L315 124L295 124Z"];
+function map(rv){let h=`<svg viewBox="0 0 360 180" class=map role=img aria-label="خريطة التخمينات">`;
+for(let x=0;x<=360;x+=30)h+=`<path d="M${x} 0V180"/>`;for(let y=0;y<=180;y+=30)h+=`<path d="M0 ${y}H360"/>`;
+LAND.forEach(d=>h+=`<path class=land d="${d}"/>`);
+const s=G.secret?pt(G.secret):0;
+if(rv&&s)G.g.forEach(x=>{const p=pt(x.c);h+=`<path class=ln d="M${p[0]} ${p[1]}L${s[0]} ${s[1]}"/>`});
+G.g.forEach((x,i)=>{const p=pt(x.c);h+=`<circle cx=${p[0]} cy=${p[1]} r=${i==G.g.length-1?4.5:3} fill="${col(x.d)}" stroke="#fff" stroke-width=.8><title>${x.c.a}</title></circle>`});
+if(rv&&s)h+=`<text x=${s[0]} y=${s[1]+4} font-size=13 text-anchor=middle>⭐</text>`;
+return h+"</svg>"}
+
+function play(){G.g=[];G.ex=new Set();G.left=G.ts;tg(G.nm,1-G.p);const gi=1-G.p,tm=i=>`<div class="t${i==gi?" on":""}"><small>${esc(G.nm[i])}</small><b>${G.sc[i]}</b></div>`;
+show(`<div class=sb>${tm(0)}<div id=tm class=tm>${fmt(G.left)}</div>${tm(1)}</div><div id=hint class=hint></div><div id=mp></div><div id=ch></div><div id=hs></div>`);
+snd.enter();upd();clearInterval(T);
+T=setInterval(()=>{G.left--;if(G.left<=0)return end(false);const t=$("#tm");if(t){t.textContent=fmt(G.left);t.classList.toggle("lo",G.left<=30)}},1000)}
+function upd(){const g=G.g,l=g[g.length-1],p=g[g.length-2];
+$("#hint").innerHTML=!l?`${esc(G.nm[1-G.p])} يبحثون عن الديرة 🐪`:!p?"بدأت الرحلة…":l.d<p.d?"<b class=up>↓ اقتربت</b>":l.d>p.d?"<b class=dn>↑ ابتعدت</b>":"نفس المسافة";
+$("#mp").innerHTML=map(0);
+$("#hs").innerHTML=g.map((x,i)=>`<div class=row><span>${i+1}</span><span>${flag(x.c.k)} ${x.c.a}</span><i class=dot style="background:${col(x.d)}"></i><b>${x.d.toLocaleString("en-US")} كم</b></div>`).reverse().join("");
+chooser(G.ex,"أرسل التخمين",guess);$("#q").focus()}
+function guess(k){const c=D.find(x=>x.k==k);G.g.push({c,d:km(c,G.secret)});G.ex.add(k);snd.guess();c.k==G.secret.k?end(true):upd()}
+function end(w){clearInterval(T);tg(G.nm,-1);const gi=1-G.p,s=G.secret,n=G.g.length,pts=w?Math.max(0,11-n):0;G.sc[gi]+=pts;w?(snd.found(),burst()):snd.swap();
+const last=G.r+1>=G.n;
+show(`<div class=mid><div class=big>${w?"🏆":"⌛"}</div><h2>${w?"أصبتم الديرة!":"انتهى الوقت"}</h2><p>${flag(s.k)} ${s.a}${w?` في ${n} محاولة`:""}</p><p>${pts?`+${pts} نقطة لـ${esc(G.nm[gi])}`:"لا نقاط في هذه الجولة"}</p></div>${map(1)}<div class=sb><div class=t><small>${esc(G.nm[0])}</small><b>${G.sc[0]}</b></div><span></span><div class=t><small>${esc(G.nm[1])}</small><b>${G.sc[1]}</b></div></div><button class=pri onclick="${last?"final()":"G.r++;handoff()"}">${last?"النتيجة النهائية":"الجولة التالية"}</button>`)}
+function final(){tg(G.nm,-1);const[a,b]=G.sc,w=a>b?0:b>a?1:-1;S.hist.unshift({d:Date.now(),t:G.nm,s:G.sc});S.hist=S.hist.slice(0,50);save();snd.win();burst();
+show(`<div class=mid><div class=big>👑</div><h2>${w<0?"تعادل بين الفريقين":"الفائز: "+esc(G.nm[w])}</h2><p>${esc(G.nm[0])} ${a} - ${b} ${esc(G.nm[1])}</p></div><button class=pri onclick=setup()>لعبة جديدة</button><button onclick=hist()>الترتيب والسجل</button><button onclick=home()>الرئيسية</button>`)}
+/* ===== Online rooms (presence-based; the secret stays on the keeper's device) ===== */
+let R,ME,ST,SEC,SECD,SEQ=0,SEEN={},ISH=0,NICK="",CODE="",OT,KEY="",SAVED="",T0=0,OEX=new Set(),UN=null;
+const AL="abcdefghjkmnpqrstuvwxyz23456789";
+const rcode=()=>Array.from({length:5},()=>AL[Math.random()*AL.length|0]).join("");
+const nkv=()=>$("#nk").value.trim().slice(0,12)||"لاعب"+(Math.random()*90+10|0);
+const set=(i,h)=>{const e=$(i);if(e)e.innerHTML=h};
+const tn=i=>esc(String((ST.nm||[])[i]||"فريق").slice(0,16));
+const nick=p=>esc(String(p.presence.n||"لاعب").slice(0,12));
+const pub=o=>{ST={...ST,...o,v:ST.v+1};R.presence({st:ST}).catch(()=>{})};
+const kpOf=r=>R.peers().filter(p=>p.kind=="viewer"&&p.presence.t===r%2).map(p=>p.peer).sort()[0]||"";
+const rows=g=>g.map((x,i)=>`<div class=row><span>${i+1}</span><span>${flag(x.c.k)} ${x.c.a}${x.by?` <small class=mu>· ${esc(x.by)}</small>`:""}</span><i class=dot style="background:${col(x.d)}"></i><b>${x.d.toLocaleString("en-US")} كم</b></div>`).reverse().join("");
+function ocreate(){show(`<h2>إنشاء غرفة</h2><label>اسمك<input id=nk maxlength=12 placeholder="مثال: أبو فهد"></label><label>اسم الفريق الأول<input id=ta value="فريق الصقور" maxlength=16></label><label>اسم الفريق الثاني<input id=tb value="فريق الفهود" maxlength=16></label><label>عدد الجولات<select id=nr><option>2<option selected>4<option>6</select></label><label>وقت الجولة<select id=ts><option value=120>دقيقتان<option value=180 selected>3 دقائق<option value=300>5 دقائق</select></label><button class=pri onclick=ogo(1)>افتح المجلس</button><button onclick=home()>رجوع</button>`)}
+function ojoin(c=""){show(`<h2>الانضمام إلى غرفة</h2><label>اسمك<input id=nk maxlength=12></label><label>رمز الغرفة<input id=cd maxlength=8 value="${esc(c)}" autocapitalize=characters></label><div id=msg class=msg></div><button class=pri onclick=ogo(0)>انضم</button><button onclick=home()>رجوع</button>`)}
+async function ogo(h){NICK=nkv();ISH=h;let init=null;
+ if(h){CODE=rcode();init={v:1,gid:Date.now().toString(36),ph:"l",r:0,n:+$("#nr").value,ts:+$("#ts").value,nm:[$("#ta").value.trim()||"الفريق الأول",$("#tb").value.trim()||"الفريق الثاني"],sc:[0,0],g:[],kp:"",sec:"",pts:0,w:0,e:0}}
+ else{CODE=($("#cd").value||"").trim().toLowerCase();if(!/^[a-z0-9]{4,8}$/.test(CODE))return $("#msg").textContent="رمز الغرفة غير صحيح"}
+ show(`<div class=mid><div class=big>🐪</div><p>جارٍ الاتصال بالمجلس…</p></div>`);
+ let rm=null;try{const c=window.claude&&await claude.use("room");rm=c&&await c.join("d-"+CODE)}catch(e){}
+ if(!rm)return show(`<div class=mid><div class=big>🚫</div><p>تعذّر الاتصال بالغرفة. الغرف الأونلاين تعمل لمن فُتحت له هذه الصفحة وسجّل دخوله.</p></div><button onclick=home()>رجوع</button>`);
+ R=rm;ST=null;SEC=null;SEEN={};KEY="";T0=Date.now();OEX=new Set();G={g:[],secret:null};
+ try{location.hash="r-"+CODE}catch(e){}
+ await R.presence({n:NICK,t:null,h:h});
+ if(init){ST=init;await R.presence({st:ST})}
+ UN=R.onPeers(sync);clearInterval(OT);OT=setInterval(tick,500)}
+function sync(){const ps=R.peers(),m=ps.find(p=>p.isMe&&p.sameTab);ME=m&&m.peer;
+ let b=null,bp="";ps.forEach(p=>{const s=p.presence.st;if(s&&typeof s.v=="number"&&(!b||s.v>b.v||(s.v==b.v&&p.peer>bp))){b=s;bp=p.peer}});
+ if(b&&(!ST||b.v>=ST.v))ST=b;
+ if(ST&&ST.ph=="g"&&ST.kp==ME&&SEC)proc(ps);
+ view(ps)}
+function proc(ps){const pk=ST.r%2,g=(ST.g||[]).slice(),sc=(ST.sc||[0,0]).slice();let ch=0;
+ for(const p of ps){const q=p.presence.g;if(!q||q.r!=ST.r||!(+q.s>(SEEN[p.peer]||0)))continue;SEEN[p.peer]=+q.s;
+  if(p.presence.t!==1-pk)continue;const c=D.find(x=>x.k==q.k);if(!c||g.some(x=>x[0]==c.k))continue;
+  g.push([c.k,km(c,SECD),String(p.presence.n||"").slice(0,12)]);ch=1;
+  if(c.k==SEC){const pts=Math.max(0,11-g.length);sc[1-pk]+=pts;return pub({g,sc,ph:"e",sec:SEC,pts,w:1})}}
+ if(ch)pub(g.length>=60?{g,ph:"e",sec:SEC,pts:0,w:0}:{g})}
+function tick(){if(!R)return;
+ if(!ST){if(Date.now()-T0>9000){clearInterval(OT);R.leave().catch(()=>{});R=null;show(`<div class=mid><div class=big>🔍</div><p>ما لقيت مجلسًا بهذا الرمز. تأكد من الرمز، ومن أن المضيف فاتح الغرفة.</p></div><button onclick=home()>رجوع</button>`)}return}
+ if(ST.ph=="g"){const l=Math.max(0,Math.ceil((+ST.e-Date.now())/1000)),t=$("#tm");if(t){t.textContent=fmt(l);t.classList.toggle("lo",l<=30)}
+  if(l<=0&&ST.kp==ME&&SEC)pub({ph:"e",sec:SEC,pts:0,w:0})}}
+function view(ps){if(!ST)return;const s=ST,m=ps.find(p=>p.isMe&&p.sameTab),t=m?m.presence.t:null,pk=s.r%2,isK=s.kp==ME,gs=t===1-pk;
+ const key=s.ph+s.r+(s.ph=="p"?isK:s.ph=="g"?gs:"");
+ if(key!=KEY){KEY=key;
+  if(s.ph=="l")show(`<h2>غرفة ${CODE.toUpperCase()}</h2><div class=card><div class=mu>رمز الغرفة</div><div class=code>${CODE.toUpperCase()}</div><button onclick="cpy(this,'انضم لمجلس الديرة 🐪 رمز الغرفة: ${CODE.toUpperCase()}')">نسخ الدعوة</button><div class=mu style="margin-top:8px">أرسل رابط هذه الصفحة من زر المشاركة أعلى الشاشة (يحمل رمز الغرفة)، وكل من يفتحه يختار فريقه.</div></div><div id=ros></div><div id=act></div>`);
+  else if(s.ph=="p"){SEC=null;snd.swap();show(isK?`<h2>اختر الدولة السرية</h2><p class=mu>أنت حَكَم فريقك، ولن يرى الفريق الآخر اختيارك.</p><div id=ch></div>`:`<div class=mid><div class=big>🔒</div><h2 id=pkh></h2></div><div id=act></div>`);
+   if(isK)chooser(new Set(),"اعتمد الدولة",k=>{SEC=k;SECD=D.find(x=>x.k==k);pub({ph:"g",e:Date.now()+(+s.ts||180)*1000,g:[]})})}
+  else if(s.ph=="g"){snd.enter();OEX=new Set();show(`<div id=sb class=sb></div><div id=hint class=hint></div><div id=mp></div>${gs?"<div id=ch></div>":""}<div id=hs></div><div id=act></div>`);
+   if(gs)chooser(OEX,"أرسل التخمين",k=>{R.presence({g:{r:s.r,s:++SEQ,k}});snd.guess();$("#q").value="";$("#rs").innerHTML=""})}
+  else if(s.ph=="e"){const c=D.find(x=>x.k==s.sec),w=+s.w;w?(snd.found(),burst()):snd.swap();
+   show(`<div class=mid><div class=big>${w?"🏆":"⌛"}</div><h2>${w?"أصابوا الديرة!":"انتهت الجولة"}</h2><p>${c?flag(c.k)+" "+c.a:""}</p><p>${+s.pts?`+${+s.pts} نقطة`:"لا نقاط في هذه الجولة"}</p></div><div id=mp></div><div id=sb class=sb></div><div id=hs></div><div id=act></div>`)}
+  else if(s.ph=="f"){snd.win();burst();const a=+s.sc[0]||0,b=+s.sc[1]||0,w=a>b?0:b>a?1:-1;
+   if(SAVED!=s.gid){SAVED=s.gid;S.hist.unshift({d:Date.now(),t:[0,1].map(i=>String((s.nm||[])[i]||"فريق").slice(0,16)),s:[a,b]});S.hist=S.hist.slice(0,50);save()}
+   show(`<div class=mid><div class=big>👑</div><h2>${w<0?"تعادل بين الفريقين":"الفائز: "+tn(w)}</h2><p>${tn(0)} ${a} - ${b} ${tn(1)}</p></div><div id=act></div>`)}}
+ dyn(ps,t)}
+function dyn(ps,t){const s=ST,pk=s.r%2;tg(s.nm||['',''],s.ph=='g'?1-pk:-1);const sc=s.sc||[0,0],kp=ps.find(p=>p.peer==s.kp),sp=t!==0&&t!==1;
+ G.g=(s.g||[]).map(a=>({c:D.find(x=>x.k==a[0]),d:+a[1],by:String(a[2]||"")})).filter(x=>x.c);G.secret=D.find(x=>x.k==s.sec)||null;
+ OEX.clear();G.g.forEach(x=>OEX.add(x.c.k));
+ const l=Math.max(0,Math.ceil(((+s.e||0)-Date.now())/1000)),tm=i=>`<div class="t${s.ph=="g"&&i==1-pk?" on":""}"><small>${tn(i)}</small><b>${+sc[i]||0}</b></div>`;
+ set("#sb",tm(0)+`<div id=tm class="tm${l<=30?" lo":""}">${s.ph=="g"?fmt(l):"—"}</div>`+tm(1));
+ const g=G.g,a=g[g.length-1],b=g[g.length-2];
+ set("#hint",t===1-pk?(!a?"ابدؤوا بالتخمين 🐪":!b?"بدأت الرحلة…":a.d<b.d?"<b class=up>↓ اقتربتم</b>":a.d>b.d?"<b class=dn>↑ ابتعدتم</b>":"نفس المسافة"):(s.kp==ME&&SECD?`سرّك: ${flag(SECD.k)} ${SECD.a}`:"فريقكم يحرس الديرة 🔒"));
+ set("#mp",map(s.ph=="e"));set("#hs",rows(G.g));
+ set("#pkh",kp?`${nick(kp)} يختار الدولة السرية`:"الحَكَم غير موجود");
+ if(s.ph=="l"){const by=[[],[],[]];ps.forEach(p=>{if(p.kind!="viewer")return;const q=p.presence.t;by[q===0||q===1?q:2].push(`${nick(p)}${p.isMe&&p.sameTab?" (أنت)":""}${p.presence.h==1?" 👑":""}`)});
+  set("#ros",`<div class=tg>${[0,1].map(i=>`<div class=card><b>${tn(i)}</b>${by[i].map(x=>`<div>${x}</div>`).join("")||"<span class=mu>لا أحد بعد</span>"}${t!==i?`<button onclick="jt(${i})">انضم</button>`:""}</div>`).join("")}</div>${by[2].length?`<div class=card><span class=mu>في الانتظار:</span> ${by[2].join("، ")}</div>`:""}`);
+  const ok=by[0].length&&by[1].length;
+  set("#act",(ISH?`<button class=pri ${ok?"":"disabled"} onclick=ostart()>ابدأ اللعب</button>${ok?"":"<div class=mu>لازم يكون في كل فريق لاعب على الأقل</div>"}`:"<div class=mu>بانتظار المضيف ليبدأ اللعب…</div>")+`<button onclick=oleave()>مغادرة الغرفة</button>`);return}
+ let x="";
+ if(ISH){if(s.ph=="e")x=`<button class=pri onclick=onext()>${+s.r+1>=+s.n?"النتيجة النهائية":"الجولة التالية"}</button>`;else if(s.ph=="f")x=`<button class=pri onclick=oagain()>لعبة جديدة</button>`;else if(s.ph!="p"&&s.ph!="g"?0:!kp)x=`<button onclick=oskip()>الحَكَم غادر، تخطَّ الجولة</button>`}
+ else if(s.ph=="e"||s.ph=="f")x=`<div class=mu>بانتظار المضيف…</div>`;
+ if(sp)x+=[0,1].map(i=>`<button onclick="jt(${i})">انضم إلى ${tn(i)}</button>`).join("");
+ set("#act",x+`<button onclick=oleave()>مغادرة الغرفة</button>`)}
+const jt=i=>R.presence({t:i});
+function ostart(){const a=kpOf(0);if(a&&kpOf(1))pub({ph:"p",r:0,kp:a,g:[],sec:"",pts:0,w:0,sc:[0,0]})}
+function onext(){if(+ST.r+1>=+ST.n)return pub({ph:"f"});const r=+ST.r+1,k=kpOf(r);if(k)pub({ph:"p",r,kp:k,g:[],sec:"",pts:0,w:0})}
+function oskip(){pub({ph:"e",sec:"",pts:0,w:0})}
+function oagain(){pub({ph:"l",r:0,sc:[0,0],g:[],kp:"",sec:"",pts:0,w:0,gid:Date.now().toString(36)})}
+function oleave(){clearInterval(OT);try{UN&&UN()}catch(e){}if(R)R.leave().catch(()=>{});R=null;ST=null;SEC=null;try{location.hash=""}catch(e){}home()}
+function cpy(b,x){const o=b.textContent,f=()=>{b.textContent="انسخ الرمز يدويًا"};try{navigator.clipboard.writeText(x).then(()=>{b.textContent="تم النسخ ✓"},f)}catch(e){f()}setTimeout(()=>b.textContent=o,2200)}
+
+/* ===== Pixel night-desert scene: compass, moon, campfire, traveller leading his camel ===== */
+const tg=(n,a)=>{[0,1].forEach(i=>{const e=$("#tg"+i);if(!e)return;e.style.display=n?"":"none";if(n){e.textContent=(a===i?"◆ ":"")+String(n[i]||"").slice(0,12);e.setAttribute("fill",a===i?"#f0cf6e":"#e8d9bd")}})};
+(function(){let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mix=(a,b,t)=>"#"+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,"0")).join("");
+const rc=(x,y,w,h,f,ex="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${ex}/>`;
+const sp=(rows,pal,ox,oy)=>{let o="";rows.forEach((r,y)=>{let x=0;while(x<r.length){const c=r[x];if(c=="."){x++;continue}let e=x;while(e<r.length&&r[e]==c)e++;o+=rc(ox+x,oy+y,e-x,1,pal[c]);x=e}});return o};
+const dune=(base,a,b,f)=>{let o="",px=0,ph=null;const H=x=>Math.round(base+a*Math.sin(x/b)+a*.5*Math.sin(x/(b*.4)+1));for(let x=0;x<=160;x++){const h=x<160?H(x):null;if(h!==ph){if(ph!==null)o+=rc(px,ph,x-px,91-ph,f)+rc(px,ph,x-px,1,mix(f,"#8f9bd6",.22));px=x;ph=h}}return o};
+let sky="";for(let i=0;i<19;i++)sky+=rc(0,i*3,160,3,mix("#050816","#22357a",i/18));
+let st="";for(let i=0;i<110;i++){const x=Math.floor(rnd()*160),y=Math.floor(rnd()*50),c=["#f6ead0","#cfd8ff","#ffe9a8"][i%3];st+=rc(x,y,1,1,c,` class="st" style="animation-delay:${(rnd()*4).toFixed(1)}s"`);if(i%11==0)st+=rc(x-1,y,3,1,c,' opacity=".5"')+rc(x,y-1,1,3,c,' opacity=".5"')}
+const mnt=()=>{let o="",px=0,ph=null;const H=x=>Math.round(47-5*Math.abs(Math.sin(x/9))-3*Math.abs(Math.sin(x/3.7+2))-2*Math.sin(x/23));for(let x=0;x<=160;x++){const h=x<160?H(x):null;if(h!==ph){if(ph!==null)o+=rc(px,ph,x-px,12-ph+47,"#0f1433")+rc(px,ph,x-px,1,"#2c3a78");px=x;ph=h}}return o};
+let moon=`<circle cx="30" cy="13" r="15" fill="#D6AD64" opacity=".1"/>`;for(let dy=-7;dy<=7;dy++)for(let dx=-7;dx<=7;dx++)if(dx*dx+dy*dy<=44&&(dx-3)**2+(dy+1)**2>32)moon+=rc(30+dx,13+dy,1,1,"#f6ead0");
+const cx=80,cy=24;let cp="";
+for(let a=0;a<360;a+=3){const r=a*Math.PI/180;cp+=rc(Math.round(cx+17*Math.cos(r)),Math.round(cy+17*Math.sin(r)),1,1,"#D6AD64",' opacity=".75"');if(a%6==0)cp+=rc(Math.round(cx+12*Math.cos(r)),Math.round(cy+12*Math.sin(r)),1,1,"#D6AD64",' opacity=".3"')}
+for(let a=0;a<360;a+=45){const r=a*Math.PI/180,l=a%90?2:4;for(let k=0;k<l;k++)cp+=rc(Math.round(cx+(18+k)*Math.cos(r)),Math.round(cy+(18+k)*Math.sin(r)),1,1,"#D6AD64")}
+cp+=`<g fill="#D6AD64" font-family="Cairo,sans-serif" font-size="4" font-weight="700" text-anchor="middle"><text x="80" y="3.5">ش</text><text x="80" y="49">ج</text><text x="57" y="25.5">غ</text><text x="103" y="25.5">ق</text></g>`;
+let nd="";[5,5,5,3,3,3,3,1,1,1,1,1].forEach((w,i)=>{nd+=rc(cx-(w>>1),cy-1-i,w,1,"#d9483b")+rc(cx-(w>>1),cy+i,w,1,"#e8d9bd")});
+cp+=`<g class="nd">${nd}${rc(cx-1,cy-1,2,2,"#D6AD64")}</g>`;
+const palm=(x,y,h)=>{let o="";for(let i=0;i<h;i++)o+=rc(x+(i>h*.55?1:0)+(i>h*.8?1:0),y-i,1,1,"#0b2326");const tx=x+2,ty=y-h;[[-7,1],[-5,0],[-3,-1],[0,-2],[3,-1],[5,0],[7,1]].forEach(([dx,dy])=>{const s=Math.sign(dx)||1;for(let k=0;k<=Math.abs(dx);k++)o+=rc(tx+s*k,ty+dy+(k>Math.abs(dx)/2?1:0),1,1,"#12363a")});return o};
+const fl=f=>{const W=[1,2,3,3,4,5,6,7,8,8,8,7,6];let o="";
+W.forEach((w,i)=>{const ww=Math.max(1,w+((i+f)%4==0?-1:0)+(f&&i>3&&i<9?1:0));o+=rc(80-(ww>>1)+(f&&i%5==1?1:0),64+i,ww,1,"#e8631b")});
+W.forEach((w,i)=>{if(i<4)return;const ww=Math.max(1,Math.round(w*.62)+((i+f)%3==0?-1:0));o+=rc(80-(ww>>1),65+i,ww,1,"#f5a623")});
+W.forEach((w,i)=>{if(i<7)return;o+=rc(80-(Math.max(1,Math.round(w*.3))>>1),65+i,Math.max(1,Math.round(w*.3)),1,"#ffe27a")});return o};
+let stones="";for(let i=0;i<14;i++){const a=i/14*Math.PI*2;stones+=rc(80+Math.round(11*Math.cos(a))-1,79+Math.round(3.5*Math.sin(a)),2,1,i%2?"#8a8a92":"#5c5c66")}
+let sk="";for(let i=0;i<7;i++)sk+=rc((76+rnd()*8).toFixed(0),70,1,1,"#ffcf5a",` class="sk" style="animation-delay:${(rnd()*2.4).toFixed(1)}s"`);
+const man={w:"#ece6d6",s:"#c99a6b",g:"#b9b9b9",t:"#5f6b3a",k:"#3a3f24",b:"#2a1e12"};
+const low=["..tttttttttt.","..tttttttkkt.",".ttkkkkkkkk..","..kkkkkkkkkk.","..bb....bb..."];
+const A=["..wwwww.....",".wwwwwww....",".wwwwsss....","..wwssgg....","...ssgggg...","..ttsgggt...",".tttttttttt."].slice(0,5).concat(["..ttsgggt...",".tttttttttt."]);
+const seatA=sp(["..wwwww.....",".wwwwwww....",".wwwwsss....","..wwssgg....","...ssgggg...","..ttsgggt...",".tttttttttt.",".tttttttttt.",".tttttttkkt.",".ttkkkkkkk..","..kkkkkkkkk.","..bb....bb.."],man,50,66);
+const seatB=sp(["..rrrrr.....",".rwrwrwr....",".rrrrsss....","..rrssss....","...sssbb....","..ttssbtt...",".tttttttttt.",".tttttttttt.",".tttttttkkt.",".ttkkkkkkk..","..kkkkkkkkk.","..bb....bb.."],{r:"#c8452f",w:"#e8e0d0",s:"#c99a6b",b:"#2a1e12",t:"#a8482c",k:"#6e2e1c"},0,0);
+const dal=sp(["..h..",".hhh.","hhhhh",".hhh.","hhhhh"],{h:"#d6ad64"},91,76);
+const E=(cx,cy,rx,ry,f,ex="")=>{let o="";for(let y=Math.floor(cy-ry);y<=Math.ceil(cy+ry);y++){const d=1-((y+.5-cy)/ry)**2;if(d<=0)continue;const w=rx*Math.sqrt(d),x0=Math.round(cx-w),x1=Math.round(cx+w);if(x1>x0)o+=rc(x0,y,x1-x0,1,f,ex)}return o};
+const sh=(cx,cy,rx,ry,b,d,H)=>E(cx,cy+1.3,rx,ry,d)+E(cx,cy,rx,ry,b)+E(cx-rx*.18,cy-ry*.45,rx*.6,ry*.32,H);
+const C={h:"#8c6a42",d:"#6b4e31",H:"#a98458",l:"#6a4c30",L:"#4a3320",k:"#2a1e12",r:"#a63a2a",g:"#d6ad64",R:"#7e2a1e"};
+const leg=(x0,x1,c)=>{let o="";for(let y=32;y<43;y++)o+=rc(x0+Math.round((x1-x0)*(y-32)/11),y,3,1,c);return o+rc(x1-1,43,5,2,C.k)};
+const legsA=leg(12,14,C.L)+leg(37,35,C.L)+leg(7,5,C.l)+leg(32,34,C.l),legsB=leg(12,10,C.L)+leg(37,39,C.L)+leg(7,9,C.l)+leg(32,30,C.l);
+let neck="";for(let i=0;i<=6;i++){const t=i/6;neck+=sh(38+8*t,22-14*t,5.2-1.4*t,5.2-1.4*t,C.h,C.d,C.H)}
+let tas="";for(let x=14;x<=32;x+=3)tas+=rc(x,30,1,3,C.g);
+const camel=E(27,45,31,1.5,"#000",' opacity=".35"')+`<g class="la">${legsA}</g><g class="lb">${legsB}</g>`+rc(2,22,2,6,C.d)+rc(1,28,2,5,C.L)+sh(8,27,6.5,7.5,C.h,C.d,C.H)+sh(24,26,19,8.5,C.h,C.d,C.H)+sh(38,27,7.5,8.5,C.h,C.d,C.H)+sh(20,17,6,6.5,C.h,C.d,C.H)+neck+sh(49,6.5,6.5,3.6,C.h,C.d,C.H)+sh(54,8,3.4,2.8,C.H,C.d,C.H)+rc(49,5,1,1,C.k)+rc(56,8,1,1,C.k)+rc(45,2,2,2,C.d)+E(23,24,11,7.5,C.g)+E(23,24,10,6.5,C.r)+E(23,22,10,2,C.R)+tas;
+const W={w:"#efe9da",W:"#c3bca6",s:"#c99a6b",S:"#a87c52",b:"#2f2218",f:"#7a5a3c",F:"#9d7a52",d:"#4a3620",t:"#d8cfb8",k:"#2a1e12"};
+const mu=["......wwwwww........",".....wwwwwwww.......","....wwWwwwwwWw......","....wwwwwwwwww......","....WwwwwwwwwwW.....",".....wwwWwwwwss.....",".....wwwwwsssss.....","......wwssssSss.....","......sssbbbbb......",".......ssbbbb.......","......fffffffff.....",".....fFfffFffffff...","....ffffdfffffFff...","...ffFffffffdffff...","..fffffFffffffffff..",".ffdffffffFffdfff...","sfffffffdffffffffff.","sffFffffffffFfffff..",".ffffdffffffffdff...","..fffffffFffffffff..","..ffdfffffffdfffff..","..fffffFfffffffffd..","..dfdfdfdfdfdfdfd..."];
+const mA=["....tttt...tttt.....","....tttt...tttt.....","...tttt.....tttt....","...tttt.....tttt....","...tttt......tttt...","..ssss.......ssss...","..ssss.......ssss...","..kkkk.......kkkk...",".kkkkk......kkkkk..."];
+const mB=[".....tttt.tttt......",".....tttt.tttt......",".....tttt.tttt......",".....tttt.tttt......",".....tttt.tttt......",".....ssss.ssss......",".....ssss.ssss......",".....kkkk.kkkk......","....kkkkk.kkkkk....."];
+let rope="";for(let i=0;i<=11;i++)rope+=rc(57+i,10+Math.round(18*Math.pow(i/11,1.3)),1,1,"#c9b48f");
+const cav=`<g class="cv"><g transform="scale(.5) translate(0,-44)">${camel}${rope}<g transform="translate(68,12)">${E(10,32,11,1.4,"#000",' opacity=".35"')}<g class="lb">${sp(mA,W,0,23)}</g><g class="la">${sp(mB,W,0,23)}</g>${sp(mu,W,0,0)}</g></g></g>`;
+$("#bg").innerHTML=`<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">
+<defs><radialGradient id="gl"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+${sky}${st}${moon}${cp}${rc(0,47,160,9,"#3a4f9a",' opacity=".22"')}${rc(0,51,160,5,"#5568b8",' opacity=".18"')}${mnt()}${dune(55,2.2,12,"#171a3a")}${palm(8,57,17)}${palm(24,57,14)}${palm(136,57,15)}${dune(61,1.2,16,"#2f2224")}<g transform="translate(0,63)">${cav}</g>${dune(68,1.5,20,"#5a3822")}${dune(74,1,30,"#6e4526")}${rc(0,84,160,6,"#4a2d1b")}
+<ellipse class="gw" cx="80" cy="76" rx="46" ry="22" fill="url(#gl)" shape-rendering="auto"/>
+${seatA}<g transform="translate(110,0) scale(-1,1)">${sp(["..rrrrr.....",".rwrwrwr....",".rrrrsss....","..rrssss....","...sssbb....","..ttssbtt...",".tttttttttt.",".tttttttttt.",".tttttttkkt.",".ttkkkkkkk..","..kkkkkkkkk.","..bb....bb.."],{r:"#c8452f",w:"#e8e0d0",s:"#c99a6b",b:"#2a1e12",t:"#a8482c",k:"#6e2e1c"},0,66)}</g>${dal}
+${rc(74,77,12,2,"#4a2a14")}<g class="f1">${fl(0)}</g><g class="f2">${fl(1)}</g>${stones}${sk}
+<text id="tg0" class="tgt" x="56" y="64" style="display:none"></text><text id="tg1" class="tgt" x="104" y="64" style="display:none"></text></svg>`})();
+
+const hm=location.hash.match(/^#r-([a-z0-9]{4,8})$/i);hm?ojoin(hm[1]):home();
+</script>
+</body>
+</html>
